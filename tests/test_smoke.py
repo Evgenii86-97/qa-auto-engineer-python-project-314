@@ -1,7 +1,9 @@
+import os
+
 from selenium.webdriver.common.by import By
 
 def test_smoke(driver):
-    driver.get("http://localhost:5173")
+    driver.get(os.environ["APP_BASE_URL"])
 
     assert driver.title == "Task manager"
 
