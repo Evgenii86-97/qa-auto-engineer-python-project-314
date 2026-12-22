@@ -1,0 +1,8 @@
+[project]
+name = "qa-auto-engineer-python-project-314"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "pytest>=9.2.0",
+    "selenium>=4.55.0",
+]

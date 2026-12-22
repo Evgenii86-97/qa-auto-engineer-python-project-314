@@ -1,38 +1,30 @@
 # Тестирование канбан-доски с Selenium (Python)
 
-[![hexlet-check](https://github.com/Evgenii86-97/qa-auto-engineer-python-project-314/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Evgenii86-97/qa-auto-engineer-python-project-314/actions)
-
-Напишите тесты для проверки работы приложения
+Автоматизированные UI-тесты приложения Kanban Task Manager с использованием Selenium WebDriver и pytest.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/qa-auto-engineer-python
-Как это должно работать: https://files.hexlet.app/a/p16xy7
+
+Демонстрация работы приложения: https://files.hexlet.app/a/p16xy7
 
 ## Стек
 
 - Python
+- Selenium WebDriver
+- pytest
+- uv
+- Docker
+
+## Требования
+
+- Git
+- Python 3.15 или новее
+- uv
+- Docker Desktop или Docker Engine
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Клонируйте репозиторий:
 
 ```bash
 git clone https://github.com/Evgenii86-97/qa-auto-engineer-python-project-314.git
 cd qa-auto-engineer-python-project-314
-```
-
-## Использование
-
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
-
----
-
-<details>
-<summary>Автоматические тесты Хекслета</summary>
-
-Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
-
-</details>
-
-## О Хекслете
-
-[Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
