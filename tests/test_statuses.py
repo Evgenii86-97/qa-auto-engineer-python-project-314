@@ -55,24 +55,9 @@ def test_delete_status(authenticated_driver):
 def test_bulk_delete_statuses(authenticated_driver):
     statuses_page = open_statuses(authenticated_driver)
 
-    unique_id = uuid4().hex[:8]
-
-    first_name = f"Bulk status 1 {unique_id}"
-    first_slug = f"bulk_status_1_{unique_id}"
-
-    second_name = f"Bulk status 2 {unique_id}"
-    second_slug = f"bulk_status_2_{unique_id}"
-
-    statuses_page.create_status(first_name, first_slug)
-    statuses_page.create_status(second_name, second_slug)
-
-    statuses_page.select_statuses_by_names(
-        [first_name, second_name]
-    )
-
+    statuses_page.select_all_statuses()
     statuses_page.delete_selected_statuses(
-        [first_name, second_name]
-    )
+    statuses_page.get_statuses()
+)
 
-    assert not statuses_page.is_status_present(first_name)
-    assert not statuses_page.is_status_present(second_name)
+    assert len(statuses_page.get_statuses()) == 0

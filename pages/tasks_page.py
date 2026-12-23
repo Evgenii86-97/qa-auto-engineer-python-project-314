@@ -107,3 +107,28 @@ class TasksPage:
 
     def get_card_count(self):
         return len(self.driver.find_elements(*self.CARDS))
+
+    def is_card_present(self, title):
+        return any(
+            card.is_displayed()
+            for card in self.driver.find_elements(
+                By.XPATH,
+                f"//div[contains(@class,'MuiCard-root')][.//*[normalize-space()='{title}']]"
+            )
+        )
+
+    def get_card_in_column(self, column_id, title):
+        return self.wait.until(
+            EC.visibility_of_element_located((
+                By.XPATH,
+                f"//*[@data-rfd-droppable-id='{column_id}']"
+                f"//div[contains(@class,'MuiCard-root')]"
+                f"[.//*[normalize-space()='{title}']]"
+            ))
+        )
+
+    def get_card_description(self, title):
+        card = self.get_card(title)
+        return card.find_element(
+            By.CSS_SELECTOR, ".MuiTypography-body2"
+        ).text

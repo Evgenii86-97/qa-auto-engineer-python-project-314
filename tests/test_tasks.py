@@ -40,7 +40,8 @@ def test_create_task(authenticated_driver):
 
     create_test_task(tasks_page, title)
 
-    assert tasks_page.get_card(title).is_displayed()
+    card = tasks_page.get_card_in_column("1", title)
+    assert card.is_displayed()
 
 def test_edit_task(authenticated_driver):
     tasks_page = open_tasks(authenticated_driver)
@@ -48,6 +49,7 @@ def test_edit_task(authenticated_driver):
     unique_id = uuid4().hex[:8]
     old_title = f"Old task {unique_id}"
     new_title = f"New task {unique_id}"
+    new_content = "Edited task content"
 
     create_test_task(tasks_page, old_title)
 
@@ -56,11 +58,13 @@ def test_edit_task(authenticated_driver):
         assignee=ASSIGNEE,
         title=new_title,
         status="To Review",
-        content="Edited task content",
+        content=new_content,
     )
     tasks_page.save()
 
-    assert tasks_page.get_card(new_title).is_displayed()
+    card = tasks_page.get_card_in_column("2", new_title)
+    assert card.is_displayed()
+    assert tasks_page.get_card_description(new_title) == new_content
 
 def test_delete_task(authenticated_driver):
     tasks_page = open_tasks(authenticated_driver)
@@ -72,13 +76,12 @@ def test_delete_task(authenticated_driver):
     tasks_page.delete()
 
     WebDriverWait(authenticated_driver, 10).until(
-        EC.invisibility_of_element_located((
-            By.XPATH,
-            f"//div[contains(@class,'MuiCard-root')][.//*[normalize-space()='{title}']]"
-        ))
+        lambda driver: driver.current_url.endswith("/#/tasks")
     )
 
-    assert title not in authenticated_driver.find_element(By.TAG_NAME, "body").text
+    tasks_page.get_card("Task 1")
+
+    assert not tasks_page.is_card_present(title)
 
 def test_filter_tasks_by_assignee(authenticated_driver):
     tasks_page = open_tasks(authenticated_driver)
@@ -86,9 +89,16 @@ def test_filter_tasks_by_assignee(authenticated_driver):
 
     create_test_task(tasks_page, title)
 
+    assert tasks_page.is_card_present(title)
+    assert tasks_page.is_card_present("Task 1")
+
     tasks_page.select_dropdown_option(0, ASSIGNEE)
 
-    assert tasks_page.get_card(title).is_displayed()
+    WebDriverWait(authenticated_driver, 10).until(
+        lambda driver: not tasks_page.is_card_present("Task 1")
+    )
+
+    assert tasks_page.is_card_present(title)
 
 def test_filter_tasks_by_status(authenticated_driver):
     tasks_page = open_tasks(authenticated_driver)
@@ -96,9 +106,16 @@ def test_filter_tasks_by_status(authenticated_driver):
 
     create_test_task(tasks_page, title)
 
+    assert tasks_page.is_card_present(title)
+    assert tasks_page.is_card_present("Task 1")
+
     tasks_page.select_dropdown_option(1, "Draft")
 
-    assert tasks_page.get_card(title).is_displayed()
+    WebDriverWait(authenticated_driver, 10).until(
+        lambda driver: not tasks_page.is_card_present("Task 1")
+    )
+
+    assert tasks_page.is_card_present(title)
 
 def test_filter_tasks_by_label(authenticated_driver):
     tasks_page = open_tasks(authenticated_driver)
@@ -106,9 +123,16 @@ def test_filter_tasks_by_label(authenticated_driver):
 
     create_test_task(tasks_page, title)
 
+    assert tasks_page.is_card_present(title)
+    assert tasks_page.is_card_present("Task 1")
+
     tasks_page.select_dropdown_option(2, "bug")
 
-    assert tasks_page.get_card(title).is_displayed()
+    WebDriverWait(authenticated_driver, 10).until(
+        lambda driver: not tasks_page.is_card_present("Task 1")
+    )
+
+    assert tasks_page.is_card_present(title)
 
 def test_move_task_between_columns(authenticated_driver):
     open_tasks(authenticated_driver)
