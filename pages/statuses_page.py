@@ -142,15 +142,13 @@ class StatusesPage:
         )
 
         self.wait.until(
-            EC.element_to_be_clickable(
-                (
-                    By.XPATH,
-                    "//tbody/tr[.//td[contains(@class, 'column-name') "
-                    f"and normalize-space()='{name}']]"
-                    "/td[contains(@class, 'column-name')]"
-                )
-            )
-        ).click()
+            EC.visibility_of(name_cell)
+        )
+
+        self.driver.execute_script(
+            "arguments[0].click();",
+            name_cell
+        )
 
         self.wait.until(
             EC.visibility_of_element_located(self.NAME_INPUT)
